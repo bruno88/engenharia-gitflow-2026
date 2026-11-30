@@ -2,6 +2,10 @@ const inMarca = document.getElementById('inMarca');
 const inModelo = document.getElementById('inModelo');
 const btFiltrar = document.getElementById('btFiltrar');
 const btLimpar = document.getElementById('btLimpar');
+const selOrdenacao = document.getElementById("selOrdenacao");
+const radioCrescente = document.getElementById("radioCrescente");
+const radioDecrescente = document.getElementById("radioDecrescente");
+const btOrdenar = document.getElementById("btOrdenar");
 const veiculosCadastrados = JSON.parse(localStorage.getItem('veiculos')) || [];
 
 const vetorTeste = [
@@ -37,6 +41,7 @@ btFiltrar.addEventListener('click', () => {
 btLimpar.addEventListener('click', () =>{
     limparCampos([inMarca, inModelo]);
 });
+
 function criarCard(marca, modelo, ano, imagem, descricao) {
     const lista = document.getElementById("lista");
 
@@ -66,6 +71,7 @@ function criarCard(marca, modelo, ano, imagem, descricao) {
 
     return card;
 }
+
 veiculosCadastrados.forEach(veiculo => {
     criarCard(
         veiculo.marca,
@@ -75,3 +81,7 @@ veiculosCadastrados.forEach(veiculo => {
         veiculo.descricao
     );
 });
+
+function ordenarLista() {
+    
+}
