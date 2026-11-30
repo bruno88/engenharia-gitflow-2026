@@ -22,7 +22,7 @@
 <body>
 
     <!-- ==========================================
-         SISTEMA DE LOGIN / CADASTRO / CONTA
+         SISTEMA DE LOGIN / CADASTRO
          ========================================== -->
 
     <!-- Container de Notificações Toast -->
@@ -51,6 +51,13 @@
                     <label for="reg-password">Senha</label>
                     <input type="password" id="reg-password" placeholder="Sua senha secreta" minlength="4" required>
                 </div>
+                <div class="form-group">
+                    <label for="reg-role">Tipo de Conta</label>
+                    <select id="reg-role" name="role" required>
+                        <option value="user" selected>Usuário Comum</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
                 <button type="submit" class="btn btn-primary">Cadastrar</button>
             </form>
             <div class="toggle-text">
@@ -75,55 +82,18 @@
                     <label for="login-password">Senha</label>
                     <input type="password" id="login-password" placeholder="Sua senha" required>
                 </div>
+                <div class="form-group">
+                    <label for="login-role">Entrar como</label>
+                    <select id="login-role" name="role" required>
+                        <option value="user" selected>Usuário Comum</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
                 <button type="submit" class="btn btn-primary">Entrar</button>
             </form>
             <div class="toggle-text">
                 Ainda não tem conta? <a href="#" onclick="switchSection('register-section'); return false;">Cadastre-se</a>
             </div>
-        </section>
-
-        <!-- ==========================================
-             SEÇÃO 3: DASHBOARD / GERENCIAMENTO
-             ========================================== -->
-        <section id="dashboard-section" class="card-section">
-            <div class="header">
-                <h2>Painel do Usuário</h2>
-                <p>Gerencie suas informações da conta</p>
-            </div>
-
-            <!-- Cartão Visual com Perfil -->
-            <div class="user-badge">
-                <div class="avatar" id="dash-avatar">U</div>
-                <div class="user-details">
-                    <h3 id="dash-welcome-name">Usuário</h3>
-                    <p id="dash-display-email">email@exemplo.com</p>
-                </div>
-            </div>
-
-            <!-- Formulário de Atualização -->
-            <form id="update-profile-form">
-                <div class="form-group">
-                    <label for="dash-name">Atualizar Nome de Exibição</label>
-                    <input type="text" id="dash-name" required>
-                </div>
-                <div class="form-group">
-                    <label for="dash-password">Alterar Senha</label>
-                    <input type="password" id="dash-password" placeholder="Nova senha (deixe em branco para manter)">
-                </div>
-                <button type="submit" class="btn btn-primary">Salvar Alterações</button>
-            </form>
-
-            <div class="divider"></div>
-
-            <button type="button" class="btn btn-secondary" onclick="enterCarSite()">
-                Acessar Car Site
-            </button>
-
-            <div class="divider"></div>
-
-            <button type="button" class="btn btn-danger" onclick="logout()">
-                Sair da Conta
-            </button>
         </section>
 
     </main>
@@ -249,7 +219,8 @@
                 </div>
             </section>
 
-            <section class="formCadastro">
+            <!-- VISÍVEL APENAS PARA USUÁRIO COM PERMISSÃO DE ADMIN -->
+            <section class="formCadastro" id="admin-vehicle-section" style="display: none;">
                 <h3>Cadastrar um Novo Veículo</h3>
 
                 <form id="formCadastroVeiculo">
@@ -383,50 +354,7 @@
     <!-- ==========================================
          LÓGICA JAVASCRIPT
          ========================================== -->
-    <!-- Ajuste o caminho abaixo para o local real do arquivo de login (ex.: ./js/login.js) -->
     <script src="./js/login.js"></script>
-    <script>
-        const appContainer = document.getElementById('app-container');
-        const siteContent = document.getElementById('site-content');
-
-        function setAuthenticatedView(isAuthenticated) {
-            if (isAuthenticated) {
-                appContainer.style.display = 'none';
-                siteContent.style.display = 'block';
-            } else {
-                appContainer.style.display = '';
-                siteContent.style.display = 'none';
-            }
-        }
-
-        function enterCarSite() {
-            if (typeof getCurrentUser === 'function' && getCurrentUser()) {
-                setAuthenticatedView(true);
-            }
-        }
-
-        if (typeof loadDashboard === 'function') {
-            const originalLoadDashboard = loadDashboard;
-            loadDashboard = function (user) {
-                originalLoadDashboard(user);
-                setAuthenticatedView(true);
-            };
-        }
-
-        if (typeof logout === 'function') {
-            const originalLogout = logout;
-            logout = function () {
-                originalLogout();
-                setAuthenticatedView(false);
-            };
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const activeUser = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
-            setAuthenticatedView(Boolean(activeUser));
-        });
-    </script>
-
     <script type="module" src="./js/script.js"></script>
     <!-- Biblioteca de icones do footer -->
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
