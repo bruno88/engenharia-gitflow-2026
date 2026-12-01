@@ -131,10 +131,15 @@
                     <label for="ordenacao">Ordenar por:</label>
                     <select name="ordenacao" id="selOrdenacao">
                         <option value="nome">Nome (Marca + Modelo)</option>
-                        <option value="ano">Ano</option>
                     </select>
-                    <input type="radio" name="direcao" id="radioCrescente" checked>Crescente
-                    <input type="radio" name="direcao" id="radioDecrescente">Decrescente
+
+                    <label class="ordenacao-opcao">
+                        <input type="radio" name="direcao" id="radioCrescente" checked> Crescente
+                    </label>
+                    <label class="ordenacao-opcao">
+                        <input type="radio" name="direcao" id="radioDecrescente"> Decrescente
+                    </label>
+                    
                     <button id="btOrdenar">Reordenar Lista</button>
                 </div>
             </div>
@@ -207,7 +212,6 @@
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script type="module" src="./js/explorar.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-    <script src="./js/script.js"></script>
     <script type="module" src="./models/Veiculo.js"></script>
 
 

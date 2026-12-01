@@ -2,6 +2,7 @@ const inMarca = document.getElementById('inMarca');
 const inModelo = document.getElementById('inModelo');
 const btFiltrar = document.getElementById('btFiltrar');
 const btLimpar = document.getElementById('btLimpar');
+const lista = document.getElementById("lista");
 const selOrdenacao = document.getElementById("selOrdenacao");
 const radioCrescente = document.getElementById("radioCrescente");
 const radioDecrescente = document.getElementById("radioDecrescente");
@@ -28,23 +29,25 @@ export function filtrar(_marca, _modelo) {
     }
 }
 
-export function limparCampos(vetCampos){
+export function limparCampos(vetCampos) {
     vetCampos.forEach(campo => {
         campo.value = "";
-    });  
+    });
 }
 
 btFiltrar.addEventListener('click', () => {
     filtrar(inMarca.value, inModelo.value);
 });
 
-btLimpar.addEventListener('click', () =>{
+btLimpar.addEventListener('click', () => {
     limparCampos([inMarca, inModelo]);
 });
 
-function criarCard(marca, modelo, ano, imagem, descricao) {
-    const lista = document.getElementById("lista");
+btOrdenar.addEventListener('click', () => {
+    ordenarLista();
+});
 
+function criarCard(marca, modelo, ano, imagem, descricao) {
     const card = document.createElement("div");
     card.classList.add("card");
     const elementoModelo = document.createElement("h2");
@@ -83,5 +86,41 @@ veiculosCadastrados.forEach(veiculo => {
 });
 
 function ordenarLista() {
-    
+    const valor = selOrdenacao.value;
+    switch (valor) {
+        case "nome":
+            if (radioCrescente.checked) {
+                let veiculosOrdenados = veiculosCadastrados.toSorted((a, b) =>
+                    `${a.marca} ${a.modelo}`.localeCompare(`${b.marca} ${b.modelo}`)
+                );
+
+                lista.innerHTML = "";
+                veiculosOrdenados.forEach(veiculo => {
+                    criarCard(
+                        veiculo.marca,
+                        veiculo.modelo,
+                        veiculo.ano,
+                        veiculo.imagem,
+                        veiculo.descricao
+                    );
+                });
+            } else {
+                let veiculosOrdenados = veiculosCadastrados.toSorted((a, b) =>
+                    `${b.marca} ${b.modelo}`.localeCompare(`${a.marca} ${a.modelo}`)
+                );
+
+                lista.innerHTML = "";
+                veiculosOrdenados.forEach(veiculo => {
+                    criarCard(
+                        veiculo.marca,
+                        veiculo.modelo,
+                        veiculo.ano,
+                        veiculo.imagem,
+                        veiculo.descricao
+                    );
+                });
+            }
+            break;
+    }
 }
+
