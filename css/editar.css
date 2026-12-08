@@ -1,0 +1,91 @@
+/* ===== Botão Editar no card ===== */
+.lista .card button,
+.dialog-botoes button {
+    padding: 10px 20px;
+    border: 2px solid var(--brand-blue);
+    border-radius: 6px;
+    background: var(--brand-blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lista .card button:hover,
+.dialog-botoes button:hover {
+    background: var(--brand-blue-hover);
+    border-color: var(--brand-blue-hover);
+}
+
+/* ===== Pop-up ===== */
+#dialogEditar {
+    width: min(420px, 90vw);
+    margin: auto;
+    padding: 28px;
+    border: 0;
+    border-top: 5px solid var(--brand-blue);
+    border-radius: 12px;
+    text-align: left;
+}
+
+#dialogEditar::backdrop {
+    background: rgb(15 23 42 / 55%);
+}
+
+#dialogEditar h2 {
+    margin: 0;
+}
+
+#formEditar,
+#formEditar label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#formEditar {
+    gap: 14px;
+}
+
+#formEditar label {
+    font-weight: 600;
+}
+
+#formEditar input,
+#formEditar textarea {
+    padding: 10px;
+    border: 1px solid #aeb7c3;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: normal;
+}
+
+#formEditar textarea {
+    resize: vertical;
+}
+
+.dialog-botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.dialog-botoes #btCancelar {
+    background: #fff;
+    color: var(--brand-blue);
+}
+
+.dialog-botoes #btCancelar:hover {
+    background: #eaf3ff;
+}
+
+.lista .card button.btExcluir {
+    margin-left: 8px;
+    background: #c62828;
+    border-color: #c62828;
+}
+
+.lista .card button.btExcluir:hover {
+    background: #8e1c1c;
+    border-color: #8e1c1c;
+}

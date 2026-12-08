@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/filtro.css">
+    <link rel="stylesheet" href="./css/editar.css">
 </head>
 
 <body>
@@ -139,7 +140,7 @@
                     <label class="ordenacao-opcao">
                         <input type="radio" name="direcao" id="radioDecrescente"> Decrescente
                     </label>
-                    
+
                     <button id="btOrdenar">Reordenar Lista</button>
                 </div>
             </div>
@@ -147,7 +148,21 @@
 
         <div class="lista" id="lista">
         </div>
+    
+        <dialog id="dialogEditar">
+            <form method="dialog" id="formEditar">
+                <h2>Editar veículo</h2>
+                <label>Marca <input id="edMarca" required></label>
+                <label>Modelo <input id="edModelo" required></label>
+                <label>Ano <input id="edAno" type="number" min="1900" max="2027" required></label>
+                <label>Descrição <textarea id="edDescricao" rows="5" required></textarea></label>
 
+                <div class="dialog-botoes">
+                    <button type="button" id="btCancelar">Cancelar</button>
+                    <button type="submit">Salvar</button>
+                </div>
+            </form>
+        </dialog>
 
     </main>
 
